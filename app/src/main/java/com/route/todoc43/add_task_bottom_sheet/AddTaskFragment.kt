@@ -2,6 +2,7 @@ package com.route.todoc43.add_task_bottom_sheet
 
 import android.app.DatePickerDialog
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -37,12 +38,17 @@ class AddTaskFragment(val onAddClickListener: () -> Unit) : BottomSheetDialogFra
     fun initListeners() {
         binding.addTaskButton.setOnClickListener {
             if (!validate()) return@setOnClickListener
+            selectedDate.clear(Calendar.HOUR)
+            selectedDate.clear(Calendar.MINUTE)
+            selectedDate.clear(Calendar.SECOND)
+            selectedDate.clear(Calendar.MILLISECOND)
             val task = Task(
                 title = binding.titleInputLayout.editText?.text.toString(),
                 description = binding.descriptionInputLayout.editText!!.text.toString(),
                 date = selectedDate.timeInMillis,
                 isDone = false
             )
+            Log.e("AddTask-AddFragment", "${ selectedDate.timeInMillis}")
             MyDatabase.getDataBase().getTodoDao().addTask(task)
             onAddClickListener() //This line calls a function in mainActivity
             dismiss()

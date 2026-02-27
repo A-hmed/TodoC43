@@ -8,4 +8,5 @@
     <color name="red">#EC4B4B</color>
     <color name="grey">#A9A9A99C</color>
     <color name="transparent">#00A9A99C</color>
+    <color name="light_black">#363636</color>
 </resources>

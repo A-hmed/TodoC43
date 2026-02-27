@@ -19,7 +19,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/appBarContent"
-        app:cv_dayViewResource="@layout/calendar_day_layout" />
+        app:cv_dayViewResource="@layout/calendar_day_layout"
+        app:cv_weekHeaderResource="@layout/calendar_week_header"
+        />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/tasksRecyclerView"
@@ -29,4 +31,18 @@
         app:layout_constraintBottom_toBottomOf="parent"
         tools:listitem="@layout/item_task"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    <TextView
+        android:id="@+id/emptyViewText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:text="You did not add Tasks at this day yet!!"
+        app:layout_constraintStart_toStartOf="@id/tasksRecyclerView"
+        app:layout_constraintEnd_toEndOf="@id/tasksRecyclerView"
+        app:layout_constraintBottom_toBottomOf="@id/tasksRecyclerView"
+        app:layout_constraintTop_toTopOf="@id/tasksRecyclerView"
+        android:visibility="gone"
+        />
 </androidx.constraintlayout.widget.ConstraintLayout>
